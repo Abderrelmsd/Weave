@@ -30,6 +30,8 @@ internal static class BuiltInTransforms
         yield return T("length", (v, _) => v switch { JsonArray a => a.Count, JsonValue jv when jv.TryGetValue<string>(out var s) => s.Length, _ => 0 });
         yield return T("substring", (v, a) => { var s = Str(v) ?? ""; var start = Math.Min(a?["start"]?.GetValue<int>() ?? 0, s.Length); return s.Substring(start, Math.Min(a?["length"]?.GetValue<int>() ?? s.Length - start, s.Length - start)); });
         yield return T("replace", (v, a) => Regex.Replace(Str(v) ?? "", a?["pattern"]?.GetValue<string>() ?? throw new ArgumentException("pattern is required"), a["replacement"]?.GetValue<string>() ?? "", RegexOptions.None, TimeSpan.FromMilliseconds(100)));
+        yield return T("iban", (v, _) => Str(v) is { } s ? Iban.IsValid(Iban.Normalize(s)) ? Iban.Normalize(s) : throw new ArgumentException($"'{s}' is not a valid IBAN") : null);
+        yield return T("bic", (v, _) => Str(v) is { } s ? Bic.IsValid(Bic.Normalize(s)) ? Bic.Normalize(s) : throw new ArgumentException($"'{s}' is not a valid BIC") : null);
         yield return T("map", (v, a) =>
         {
             var key = Str(v) ?? "";

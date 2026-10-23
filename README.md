@@ -43,6 +43,13 @@ A `MappingDefinition` is a serializable list of `FieldMapping`s. Each one has a 
 - **Transforms** are small pure functions registered by name. Built in: `trim`, `lower`, `upper`, `string`, `number`, `integer`, `round`, `boolean`, `date`, `split`, `join`, `first`, `length`, `substring`, `replace` and `map`. Add your own with `AddFieldTransform`; a later registration overrides a built-in.
 - **Mapping never throws on bad data.** `Map` returns the target plus `MappingIssue`s (a missing required value, an unknown transform, a failed conversion). A failing field is skipped and the others still map, and the caller (Ferry, for example) decides whether to reject the record. Blank strings count as missing.
 
+## Bank identifiers
+
+`Iban` checks international bank account numbers (ISO 13616): structure, mod-97 check digits and the length each country's IBANs have
+(the SWIFT registry, in `Iban.Lengths`; a country not in it is checked by the general rule). `Normalize` stores them in capitals without
+spaces, `Format` groups them by four. `Bic` checks business identifier codes (ISO 9362). In mappings, the `iban` and `bic` transforms
+normalize the value and flag a bad one.
+
 ## Schema diffing
 
 Diffing works on Bridge's `ConnectorSchema`, so schemas discovered from OpenAPI, GraphQL introspection or gRPC diff directly. JSON Schema documents and CLR types are converted into the same model, so one differ serves all three.
