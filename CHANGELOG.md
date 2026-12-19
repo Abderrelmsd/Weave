@@ -6,7 +6,7 @@ All notable changes to Weave are recorded here. The format follows [Keep a Chang
 
 ### Changed
 
-- NuGet package ID is now `abderrelmsd.Weave` (the `abderrelmsd.` prefix avoids clashes on nuget.org). Namespaces and assembly names are unchanged. Packages come from nuget.org, so the GitHub Packages feed and its sign-in are gone from `nuget.config` and CI.
+- NuGet package ID is now `Abderrelmsd.Weave` (the `Abderrelmsd.` prefix avoids clashes on nuget.org). Namespaces and assembly names are unchanged. Packages come from nuget.org, so the GitHub Packages feed and its sign-in are gone from `nuget.config` and CI.
 
 ### Added
 

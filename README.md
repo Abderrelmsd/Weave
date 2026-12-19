@@ -7,7 +7,7 @@ Weave holds no tenant data and does no persistence, so it has no database depend
 ## Install
 
 ```bash
-dotnet add package abderrelmsd.Weave
+dotnet add package Abderrelmsd.Weave
 ```
 
 ## Quick start
