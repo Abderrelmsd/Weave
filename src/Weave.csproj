@@ -4,6 +4,7 @@
     <PackageProjectUrl>https://github.com/Abderrelmsd/Weave</PackageProjectUrl>
     <PackageId>Weave</PackageId>
     <Description>Field mapping, schema diffing and pluggable conflict resolution on top of Bridge's discovered connector schemas.</Description>
+    <PackageTags>dotnet;csharp;field-mapping;schema;data-integration;etl</PackageTags>
     <RootNamespace>Weave</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
